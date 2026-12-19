@@ -1,4 +1,8 @@
-User-agent: *
-Allow: /
+# DEMO / PROPUESTA — al publicar en natybos.cl, quitar el Disallow y
+# quitar el meta robots "noindex,nofollow" de index.html y en/index.html.
 
-Sitemap: https://natybos.cl/sitemap.xml
+User-agent: *
+Disallow: /
+
+# Al publicar:
+# Sitemap: https://natybos.cl/sitemap.xml

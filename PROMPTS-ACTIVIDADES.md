@@ -1,91 +1,114 @@
-# Prompts · fotos de Actividades
+# Prompts · fotos para la propuesta
 
-Cinco imágenes verticales **3:4** (1200 × 1600) para reemplazar los archivos
-`act-kayak.jpg`, `act-pesca.jpg`, `act-caminata.jpg`, `act-fotografia.jpg` y `act-aves.jpg`
-en `assets/img/`.
+Set pensado para generar las fotos que faltan con un look coherente entre sí y con las fotos
+reales del parque. Están en inglés porque los generadores responden mejor; el bloque de estilo y el
+negativo van en todas.
 
 ## Cómo usarlos
 
-1. Generá con la **misma semilla / estilo** y, si el modelo lo permite, usá una de las fotos del
-   parque (`rio-amanecer.jpg` o `rio-reflejo.jpg`) como **referencia de estilo** para que la luz y el
-   color coincidan con el resto del sitio.
-2. Pedí **3:4 vertical** (Midjourney: `--ar 3:4 --style raw --v 6`; Flux/DALL·E: indicar
-   "vertical 3:4").
-3. **Evitá primeros planos de caras**: a los modelos les cuesta. Mejor gente de espaldas, de lejos o
-   en movimiento.
-4. Sumá al final el bloque de estilo común y el bloque negativo.
+- Misma **semilla / seed** y, si el modelo lo permite, una foto real del parque como **referencia de
+  estilo** (`assets/img/rio-amanecer.webp` o `rio-reflejo.webp`).
+- Generar 3–4 variantes de cada una y quedarse con la más natural.
+- **Evitar primeros planos de caras**: mejor gente de espaldas, de lejos o en movimiento.
+- Medidas: actividades **3:4** (1200×1600); tarjetas **4:5** (1200×1500); hero **3:1** (2000×667);
+  cita **4:3** (1500×1125).
 
-## Bloque de estilo común (agregar a todos)
+## Bloque de estilo (agregar a todas)
 
 ```
-documentary photograph, southern Chile, Patagonia, lenga forest and clear river, natural late-afternoon light, muted greens and warm sunlight, 35mm, shallow depth of field, realistic, vertical 3:4, no text, no logo, no watermark
+documentary photograph, southern Chile, Magallanes, Patagonia, San Juan river and lenga forest,
+natural late-afternoon light, muted greens and warm sunlight, candid and unposed, 35mm film look,
+Kodak Portra 400, gentle grain, shallow depth of field, realistic, vertical 3:4,
+no text, no logo, no watermark
 ```
 
-## Bloque negativo (para modelos que lo aceptan)
+## Negativo
 
 ```
-no text, no logo, no watermark, no cartoon, no illustration, no 3D render, no oversaturated colors, extra fingers, distorted hands, deformed faces, helmets with logos, modern city skyline
+text, watermark, logo, cartoon, illustration, 3D render, HDR, oversaturated colors, plastic skin,
+extra fingers, deformed hands, distorted faces, helmets with logos, modern city, studio lighting
 ```
 
 ---
 
-## 1 · Kayak
+## Actividades (3:4)
+
+### 1 · Kayak
 
 ```
-A person paddling a blue kayak on a calm, clear Patagonian river, seen from the riverbank in a three-quarter view, lenga forest along both banks, wooden picnic tables and a brick asadero on a grassy shore in the background, late afternoon golden light, reflections on the water, documentary photograph, 35mm, shallow depth of field, vertical 3:4
+A person paddling an orange kayak on a calm, clear river, seen from the grassy bank at a medium
+distance, lenga forest along both banks, wooden picnic tables and a brick grill on the shore in the
+background, late afternoon golden light, reflections on the water, candid documentary photograph,
+vertical 3:4
 ```
 
-*Qué debe verse:* remo y chaleco, agua quieta, árboles nativos, mesas y asadero del parque.
-*Archivo:* `act-kayak.jpg`
-
-## 2 · Pesca deportiva
+### 2 · Pesca deportiva
 
 ```
-An angler in waders fly-fishing on a clear Patagonian river, standing in shallow water, casting a line, lenga forest and a small bridge in the distance, early morning light with mist on the water, documentary photograph, 35mm, shallow depth of field, vertical 3:4
+An angler in waders fly-fishing on a clear river, standing in shallow water, seen from behind at a
+medium distance, rod and line in the air, lenga forest and a small bridge in the distance, early
+morning light, slight mist, candid documentary photograph, vertical 3:4
 ```
 
-*Qué debe verse:* caña y línea en el aire, agua clara, bosque y puente al fondo.
-*Alternativa:* pescador con red y trucha en las manos, plano medio, sin mostrar la cara.
-*Archivo:* `act-pesca.jpg`
-
-## 3 · Caminata
+### 3 · Caminata
 
 ```
-Two hikers with backpacks walking a trail through a lenga forest in Patagonia, dappled sunlight on the path, a mountain in the distance, seen from behind, documentary photograph, 35mm, shallow depth of field, vertical 3:4
+A family with backpacks walking a gravel trail through lenga forest toward a mountain, seen from
+behind, dappled late-afternoon light, candid documentary photograph, vertical 3:4
 ```
 
-*Qué debe verse:* sendero de tierra entre lengas, luz filtrada, montaña al fondo.
-*Archivo:* `act-caminata.jpg`
-
-## 4 · Fotografía
+### 4 · Fotografía
 
 ```
-A person holding a camera, photographing a river at sunset, seen from behind, golden hour, low sun over the water, silhouette of lenga trees, Patagonia, documentary photograph, 35mm, vertical 3:4
+A person with a tripod photographing the river at sunset, seen from behind, low sun over the water,
+lenga trees in silhouette, golden hour, candid documentary photograph, vertical 3:4
 ```
 
-*Qué debe verse:* cámara en mano, contraluz, reflejo del atardecer.
-*Alternativa:* trípode junto a la ribera al amanecer, sin persona.
-*Archivo:* `act-fotografia.jpg`
-
-## 5 · Aves y bosque
+### 5 · Aves y bosque
 
 ```
-An Andean condor soaring above a Patagonian river valley, lenga forest below, clear sky, late afternoon light, wildlife documentary photograph, sharp feather detail, vertical 3:4
+A Magellanic woodpecker with a black body and red head on a lenga trunk, soft morning light, mossy
+bark, candid wildlife documentary photograph, vertical 3:4
 ```
 
-*Qué debe verse:* cóndor planeando sobre el valle del río.
-*Alternativa (más cercana):* dos caiquenes en la orilla de piedras del río, bosque de lenga detrás,
-luz de mañana, foto de fauna.
-*Archivo:* `act-aves.jpg`
+---
+
+## Extras
+
+### Hero (3:1)
+
+```
+Wide panoramic view of a calm river at sunset, wooden bridge and fence, lenga forest and distant
+mountains, golden clouds, documentary photograph, panoramic 3:1, no people
+```
+
+### Sitio de camping (4:5)
+
+```
+A tent and a wooden picnic table next to a lit brick grill in a grassy clearing among lenga trees,
+late afternoon, candid documentary photograph, vertical 4:5
+```
+
+### Cabaña (4:5)
+
+```
+A white wooden cabin with a metal roof and a brick grill beside it, in a grassy meadow among trees,
+warm late-afternoon light, candid documentary photograph, vertical 4:5
+```
+
+### Cita (4:3)
+
+```
+Sunrise over the river, high clouds, silhouetted trees, mist, quiet water, candid documentary
+photograph, horizontal 4:3
+```
 
 ---
 
 ## Texto alternativo sugerido
 
-Si querés que ajuste los `alt` de las imágenes cuando las reemplaces:
-
-- Kayak: *"Kayak en el río San Juan, entre el bosque de lenga."*
-- Pesca: *"Pesca deportiva en el río San Juan, con la caña al atardecer."*
-- Caminata: *"Caminata por el bosque del parque, rumbo a Monte Tarn."*
-- Fotografía: *"Fotografía del atardecer sobre el río San Juan."*
-- Aves: *"Aves de la ribera y el bosque de lenga del parque."*
+- Kayak: *"Kayak on the San Juan River, among the lenga forest."*
+- Pesca: *"Sport fishing on the San Juan River, rod out at sunset."*
+- Caminata: *"Family walking by the San Juan River, at sunset."*
+- Fotografía: *"Photograph of the sunset over the San Juan River."*
+- Aves: *"Magellanic woodpecker on a trunk in the lenga forest."*

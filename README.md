@@ -149,6 +149,23 @@ referencia y **deben validarse con el cliente**:
   sigue haciendo a mano. Si quieren link de pago, se conecta acá.
 - **Video**: no existe material filmado del parque.
 
+## Modo demo
+
+La propuesta está en **Vercel** (demo para el cliente), no en el dominio final. Para que no se
+indexe mientras es propuesta, las dos páginas llevan:
+
+```html
+<meta name="robots" content="noindex,nofollow">
+```
+
+y `robots.txt` tiene `Disallow: /` con el sitemap comentado.
+
+Al pasar a producción en `natybos.cl` hay que:
+
+1. Quitar las dos etiquetas `noindex,nofollow`.
+2. En `robots.txt`, borrar el `Disallow` y descomentar el `Sitemap`.
+3. Enviar `sitemap.xml` en Google Search Console.
+
 ## Publicación
 
 Para subir a producción alcanza con:
