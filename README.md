@@ -267,8 +267,9 @@ Si se cambia el logo, alcanza con reemplazar esos PNG (mismo nombre y tamaño) y
 ### Firma del pie
 
 El pie firma como propuesta de diseño de **Agencia Patagoniacoach** (Franco Gallardo S., CEO ·
-agenciapatagoniacoach.cl · +56 9 9568 4198 · fgallardo@agenciapatagoniacoach.cl). Está en
-`index.html` y `en/index.html`, dentro de `.footer-credit`; los enlaces usan `tel:` y `mailto:`.
+agenciapatagoniacoach.cl · +56 9 9568 4198 · fgallardo@agenciapatagoniacoach.cl), en un bloque rojo
+(`.footer-agency`) con el logo de la agencia (`assets/img/agencia-patagoniacoach.webp`) sobre chip
+blanco. Está en `index.html` y `en/index.html`; los enlaces usan `tel:` y `mailto:`.
 
 ### Ambiente: agua, viento, hojas y luces
 

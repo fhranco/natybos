@@ -1708,3 +1708,26 @@ section { scroll-margin-top: 6rem; }
 
 .lang { display: inline-flex; align-items: center; gap: 0.45rem; }
 .lang .flag { width: 18px; height: 12px; border-radius: 2px; display: block; flex: none; }
+
+/* ---------- bloque de agencia (rojo + negro de Agencia Patagoniacoach) ---------- */
+.footer-agency {
+  margin-top: 2.5rem;
+  background: #FF0100;
+  color: #0B0B0B;
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 2.6vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem);
+  flex-wrap: wrap;
+}
+.footer-agency-brand { background: #fff; border-radius: 14px; padding: 0.65rem 0.9rem; flex: none; }
+.footer-agency-brand img { display: block; height: 58px; width: auto; }
+.footer-agency-info { display: grid; gap: 0.25rem; }
+.footer-agency-kicker { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; }
+.footer-agency-name { font-size: var(--t-base); font-weight: 500; }
+.footer-agency-contact { font-size: var(--t-sm); display: flex; flex-wrap: wrap; gap: 0.15rem 0.55rem; align-items: baseline; }
+.footer-agency-contact a { color: #0B0B0B; text-decoration: none; border-bottom: 1px solid rgba(11, 11, 11, 0.4); }
+.footer-agency-contact a:hover { border-bottom-color: #0B0B0B; }
+@media (max-width: 720px) {
+  .footer-agency { align-items: flex-start; }
+  .footer-agency-brand img { height: 42px; }
+}
