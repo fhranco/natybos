@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+
+# artefactos de trabajo
+.shots/
+.taste-skill/
+natybos-produccion.zip
+
+# capturas de control (no son parte del sitio)
+demo-preview/
