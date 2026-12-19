@@ -1689,3 +1689,19 @@ section { scroll-margin-top: 6rem; }
 @media (max-width: 720px) {
   .lang { padding: 0.35rem 0.35rem; }
 }
+
+/* ---------- firma de la agencia en el pie ---------- */
+.footer-credit {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.footer-credit strong { color: var(--ink); font-weight: 500; }
+.footer-credit a { color: var(--muted); text-decoration: none; }
+.footer-credit a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.footer-credit-contact { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; align-items: baseline; }
+.footer-credit + .footer-legal { margin-top: 1rem; }

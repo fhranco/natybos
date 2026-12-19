@@ -264,6 +264,12 @@ El logo que envió el cliente (dos chevrones verdes, archivo original en
 
 Si se cambia el logo, alcanza con reemplazar esos PNG (mismo nombre y tamaño) y listo.
 
+### Firma del pie
+
+El pie firma como propuesta de diseño de **Agencia Patagoniacoach** (Franco Gallardo S., CEO ·
+agenciapatagoniacoach.cl · +56 9 9568 4198 · fgallardo@agenciapatagoniacoach.cl). Está en
+`index.html` y `en/index.html`, dentro de `.footer-credit`; los enlaces usan `tel:` y `mailto:`.
+
 ### Ambiente: agua, viento, hojas y luces
 
 Todo el decorado ambiental es puro CSS/SVG, sin librerías, y se apaga con "reducir movimiento"
