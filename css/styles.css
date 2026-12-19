@@ -1761,3 +1761,28 @@ section { scroll-margin-top: 6rem; }
 @media (max-width: 720px) {
   .footer-agency-brand img { height: 40px; }
 }
+
+/* ---------- firma de agencia, discreta y en los tonos del sitio ---------- */
+.footer-agency {
+  margin-top: 2rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 0;
+  display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+  position: static; overflow: visible;
+  font-size: var(--t-xs); line-height: 1.5;
+}
+.footer-agency::before { display: none; }
+.footer-agency-logo { height: 26px; width: auto; display: block; flex: none; }
+.footer-agency-text { margin: 0; max-width: 80ch; }
+.footer-agency-text strong { color: var(--ink); font-weight: 500; }
+.footer-agency-text a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.footer-agency-text a:hover { color: var(--green); border-bottom-color: var(--green); }
+.footer-agency + .footer-legal { margin-top: 1.25rem; }
+@media (max-width: 720px) {
+  .footer-agency-logo { height: 22px; }
+}
+
+.footer-agency-text a { white-space: nowrap; }
