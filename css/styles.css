@@ -1675,3 +1675,17 @@ section { scroll-margin-top: 6rem; }
 /* ---------- logo en el puntero y en el marcador de la ruta ---------- */
 .cursor-inner img { width: 18px; height: 18px; display: block; }
 .tv-core { fill: var(--bg); stroke: var(--green); stroke-width: 3; }
+
+/* ---------- selector de idioma ---------- */
+.lang {
+  font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  color: var(--muted);
+  padding: 0.4rem 0.55rem; border-radius: 999px;
+  transition: color var(--t-hover) ease, background var(--t-hover) ease;
+}
+.lang:hover { color: var(--ink); background: rgba(28, 34, 24, 0.05); }
+
+@media (max-width: 720px) {
+  .lang { padding: 0.35rem 0.35rem; }
+}

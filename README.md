@@ -13,7 +13,8 @@ Demo estática, sin build. Se abre `index.html` o se sube tal cual a cualquier h
 ## Archivos
 
 ```
-index.html            todo el contenido y el SEO (JSON-LD, Open Graph)
+index.html            versión en español (contenido, SEO, JSON-LD, Open Graph)
+en/index.html         versión en inglés de todo el sitio
 css/styles.css        estilos y tokens
 js/app.js             calculadora, modales, galería, mapa, puntero y ambiente
 assets/img/           fotos optimizadas (.webp), logo y favicons
@@ -119,7 +120,10 @@ Si cambia uno y no el otro, la carta y el total dicen cosas distintas.
 Reemplazar el archivo en `assets/img/` con el mismo nombre, o cambiar el `src`.
 
 ### Textos
-Están en `index.html`, en español de Chile (trato de “tú”, sin voseo).
+La versión en español está en `index.html` (español de Chile, trato de "tú", sin voseo). La inglesa
+está en `en/index.html` y se mantiene en paralelo: si se cambia un texto hay que repetirlo en el otro
+archivo. Los textos dinámicos (calculadora, etapas del mapa) salen de `js/app.js` y cambian según el
+`lang` del documento.
 
 ## Lo que hay que confirmar antes de publicar
 
@@ -151,6 +155,7 @@ Para subir a producción alcanza con:
 
 ```
 index.html
+en/
 robots.txt
 sitemap.xml
 css/
@@ -170,8 +175,11 @@ Pasos sugeridos:
 3. En Google Search Console: agregar la propiedad y enviar `sitemap.xml`.
 4. Probar en el celular: imágenes, modal de panoramas, calculadora, mapa en bucle y enlaces de
    WhatsApp.
-5. Si se cambia cualquier archivo de `css/` o `js/`, subir la versión del query (`?v=5`) para evitar
+5. Si se cambia cualquier archivo de `css/` o `js/`, subir la versión del query (`?v=6`) para evitar
    caché vieja.
+
+La versión en inglés vive en `/en/` y se enlaza con el selector **ES / EN** del encabezado. Ambas
+páginas tienen `hreflang` recíprocos y el sitemap declara los dos idiomas.
 
 ## Verificación
 

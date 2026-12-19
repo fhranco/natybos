@@ -49,6 +49,7 @@
   /* ---------- booking calculator ---------- */
   var form = document.getElementById('calc');
   if (form) {
+    var EN = (document.documentElement.lang || '').slice(0, 2).toLowerCase() === 'en';
     var PRICES = {
       camping:   { label: 'Camping',               unit: 9000,   kind: 'person' },
       cabana2:   { label: 'Cabaña para 2',         unit: 65000,  kind: 'night', capacity: 2 },
@@ -58,6 +59,15 @@
       quincho20: { label: 'Quincho privado',       unit: 120000, kind: 'day',   capacity: 20 },
       quincho60: { label: 'Quincho institucional', unit: 250000, kind: 'day',   capacity: 60 }
     };
+    if (EN) {
+      PRICES.camping.label = 'Camping';
+      PRICES.cabana2.label = 'Cabin for 2';
+      PRICES.cabana4.label = 'Cabin for 4';
+      PRICES.picnic6.label = 'Picnic, table up to 6';
+      PRICES.picnic12.label = 'Picnic, table up to 12';
+      PRICES.quincho20.label = 'Private quincho';
+      PRICES.quincho60.label = 'Group quincho';
+    }
 
     var tipo = document.getElementById('f-tipo');
     var personas = document.getElementById('f-personas');
@@ -77,11 +87,11 @@
     };
 
     var fechaTexto = function () {
-      if (!fecha || !fecha.value) return 'a coordinar';
+      if (!fecha || !fecha.value) return EN ? 'to be arranged' : 'a coordinar';
       var p = fecha.value.split('-');
       var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-      if (isNaN(d.getTime())) return 'a coordinar';
-      return d.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+      if (isNaN(d.getTime())) return EN ? 'to be arranged' : 'a coordinar';
+      return d.toLocaleDateString(EN ? 'en-US' : 'es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
     };
 
     function compute() {
@@ -92,41 +102,58 @@
 
       if (p.kind === 'person') {
         total = p.unit * nPeople * nUnits;
-        detail = p.label + ' · ' + nPeople + (nPeople === 1 ? ' persona × ' : ' personas × ') +
-          nUnits + (nUnits === 1 ? ' noche' : ' noches') + ' · ' + clp.format(p.unit) + ' c/u';
+        detail = EN
+          ? p.label + ' · ' + nPeople + (nPeople === 1 ? ' person × ' : ' people × ') +
+            nUnits + (nUnits === 1 ? ' night' : ' nights') + ' · ' + clp.format(p.unit) + ' each'
+          : p.label + ' · ' + nPeople + (nPeople === 1 ? ' persona × ' : ' personas × ') +
+            nUnits + (nUnits === 1 ? ' noche' : ' noches') + ' · ' + clp.format(p.unit) + ' c/u';
       } else {
         total = p.unit * nUnits;
-        detail = p.label + ' · ' + nUnits + (p.kind === 'day'
-          ? (nUnits === 1 ? ' día' : ' días')
-          : (nUnits === 1 ? ' noche' : ' noches')) + ' · ' + clp.format(p.unit) + ' por unidad';
+        detail = EN
+          ? p.label + ' · ' + nUnits + (p.kind === 'day'
+            ? (nUnits === 1 ? ' day' : ' days')
+            : (nUnits === 1 ? ' night' : ' nights')) + ' · ' + clp.format(p.unit) + ' per unit'
+          : p.label + ' · ' + nUnits + (p.kind === 'day'
+            ? (nUnits === 1 ? ' día' : ' días')
+            : (nUnits === 1 ? ' noche' : ' noches')) + ' · ' + clp.format(p.unit) + ' por unidad';
       }
 
       totalNum.textContent = clp.format(total);
       totalDetail.textContent = detail;
 
       if (p.capacity && nPeople > p.capacity) {
-        totalDetail.textContent = detail + ' · para ' + nPeople + ' personas necesitas más de una unidad';
+        totalDetail.textContent = detail + (EN
+          ? ' · for ' + nPeople + ' people you need more than one unit'
+          : ' · para ' + nPeople + ' personas necesitas más de una unidad');
       }
-      if (lNoches) lNoches.textContent = p.kind === 'day' ? 'Días' : 'Noches';
+      if (lNoches) lNoches.textContent = p.kind === 'day' ? (EN ? 'Days' : 'Días') : (EN ? 'Nights' : 'Noches');
 
-      var msg = 'Hola, quiero reservar en Natybos.' +
-        '\n\nQué: ' + p.label +
-        '\nPersonas: ' + nPeople +
-        '\n' + (p.kind === 'day' ? 'Días' : 'Noches') + ': ' + nUnits +
-        '\nLlegada: ' + fechaTexto() +
-        '\nTotal estimado: ' + clp.format(total) +
-        '\n\n¿Hay disponibilidad?';
+      var msg = EN
+        ? 'Hi, I would like to book at Natybos.' +
+          '\n\nWhat: ' + p.label +
+          '\nPeople: ' + nPeople +
+          '\n' + (p.kind === 'day' ? 'Days' : 'Nights') + ': ' + nUnits +
+          '\nArrival: ' + fechaTexto() +
+          '\nEstimated total: ' + clp.format(total) +
+          '\n\nIs there availability?'
+        : 'Hola, quiero reservar en Natybos.' +
+          '\n\nQué: ' + p.label +
+          '\nPersonas: ' + nPeople +
+          '\n' + (p.kind === 'day' ? 'Días' : 'Noches') + ': ' + nUnits +
+          '\nLlegada: ' + fechaTexto() +
+          '\nTotal estimado: ' + clp.format(total) +
+          '\n\n¿Hay disponibilidad?';
 
       waLink.href = 'https://wa.me/56988290452?text=' + encodeURIComponent(msg);
-      waLink.setAttribute('aria-label', 'Enviar por WhatsApp: ' + p.label + ', ' + nPeople +
-        ' personas, total estimado ' + clp.format(total));
+      waLink.setAttribute('aria-label', (EN ? 'Send via WhatsApp: ' : 'Enviar por WhatsApp: ') + p.label + ', ' + nPeople +
+        (EN ? ' people, estimated total ' : ' personas, total estimado ') + clp.format(total));
     }
 
     form.addEventListener('input', compute);
     form.addEventListener('change', compute);
     compute();
 
-    if (fecha && fecha.type !== 'date') { fecha.type = 'text'; fecha.placeholder = 'dd-mm-aaaa'; }
+    if (fecha && fecha.type !== 'date') { fecha.type = 'text'; fecha.placeholder = EN ? 'dd-mm-yyyy' : 'dd-mm-aaaa'; }
   }
 })();
 
@@ -264,7 +291,8 @@
   var cur = document.createElement('div');
   cur.className = 'cursor';
   cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<span class="cursor-inner"><img src="assets/img/logo-mark.png" width="18" height="18" alt=""></span>';
+  var base = document.documentElement.getAttribute('data-base') || '';
+  cur.innerHTML = '<span class="cursor-inner"><img src="' + base + 'assets/img/logo-mark.png" width="18" height="18" alt=""></span>';
   document.body.appendChild(cur);
 
   var tx = -100, ty = -100, x = -100, y = -100;
@@ -399,7 +427,14 @@
     road.parentNode.insertBefore(tick, trav);
   }
 
-  var stages = [
+  var EN = (document.documentElement.lang || '').slice(0, 2).toLowerCase() === 'en';
+  var stages = EN ? [
+    [0.00, 'You leave Punta Arenas on Route 9 south.'],
+    [0.18, 'The city falls behind: pampa, estancia and wind.'],
+    [0.45, 'You pass the viewpoint; the strait appears on the right.'],
+    [0.72, 'The road narrows and the gravel begins.'],
+    [0.94, 'You made it: km 58.5, Natybos.']
+  ] : [
     [0.00, 'Sales de Punta Arenas por la Ruta 9 sur.'],
     [0.18, 'La ciudad queda atrás: pampa, estancia y viento.'],
     [0.45, 'Pasas el mirador; el estrecho aparece a la derecha.'],
