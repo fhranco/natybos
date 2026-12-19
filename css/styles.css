@@ -1705,3 +1705,6 @@ section { scroll-margin-top: 6rem; }
 .footer-credit a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .footer-credit-contact { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; align-items: baseline; }
 .footer-credit + .footer-legal { margin-top: 1rem; }
+
+.lang { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lang .flag { width: 18px; height: 12px; border-radius: 2px; display: block; flex: none; }
