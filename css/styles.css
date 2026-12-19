@@ -1731,3 +1731,33 @@ section { scroll-margin-top: 6rem; }
   .footer-agency { align-items: flex-start; }
   .footer-agency-brand img { height: 42px; }
 }
+
+/* ---------- bloque de agencia, versión sobria (negro + rojo) ---------- */
+.footer-agency {
+  background: #0C0C0C;
+  color: #F5F1E8;
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
+  padding-left: calc(clamp(1.5rem, 3vw, 2.25rem) + 6px);
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.footer-agency::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 6px; background: #FF0100;
+}
+.footer-agency-brand { background: #fff; border-radius: 12px; padding: 0.55rem 0.85rem; flex: none; }
+.footer-agency-brand img { display: block; height: 50px; width: auto; }
+.footer-agency-info { display: grid; gap: 0.3rem; }
+.footer-agency-kicker { color: #FF6A58; }
+.footer-agency-name { color: #F5F1E8; }
+.footer-agency-contact { color: rgba(245, 241, 232, 0.7); }
+.footer-agency-contact a { color: #F5F1E8; border-bottom-color: rgba(245, 241, 232, 0.35); }
+.footer-agency-contact a:hover { color: #FF6A58; border-bottom-color: #FF6A58; }
+.footer-agency-contact span { color: rgba(245, 241, 232, 0.4); }
+@media (max-width: 720px) {
+  .footer-agency-brand img { height: 40px; }
+}
